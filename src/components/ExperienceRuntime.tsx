@@ -78,13 +78,16 @@ const ExperienceRuntime = () => {
     return (
       <View style={styles.card}>
         {item?.error ? (
-          <Text> {item?.error}</Text>
+          <>
+          <Text style={styles.title}>{getExperienceTitle(item)}</Text>
+          <Text style={styles.subtitle}> {item?.error}</Text>
+          </>
+       
         ) : (
           <>
             <Text style={styles.title}>{getExperienceTitle(item)}</Text>
-            <Text>Version: {item.version}</Text>
-            <Text>Type: {item.experience}</Text>
-
+            <Text style={styles.subtitle}>Version: {item.version}</Text>
+            <Text style={styles.subtitle}>Type: {item.experience}</Text>
             <Button title="Explore" onPress={() => handleExperience(item)} />
           </>
         )}
@@ -129,6 +132,11 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontWeight: 'bold',
     marginBottom: 8,
+    color:'#000'
+  },
+   subtitle: {
+    fontSize: 14,
+    color:'#000'
   },
   loader: { flex: 1, justifyContent: 'center', alignItems: 'center' },
 });
